@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      /* Kriup in practice: a product demo that complements Camilo's deck. Same look as the
+         slides (black ground, heavy condensed caps, orange accent), real screens only. */
+      @font-face {
+        font-family: "Display";
+        src: url("assets/fonts/Impact.ttf") format("truetype");
+      }
+      @font-face {
+        font-family: "Inter";
+        src: url("assets/fonts/inter-latin-wght-normal.woff2") format("woff2");
+        font-weight: 100 900;
+      }
+      :root {
+        --ground: #000;
+        --ink: #fff;
+        --orange: #ff8a1f;
+        --ghost: #2a1608;
+        --muted: #8a8a8a;
+        --font-display: "Display", sans-serif;
+        --font-body: "Inter", Arial, sans-serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--ground); }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--ground); font-family: var(--font-body); color: var(--ink); }
+      .layer { position: absolute; inset: 0; }
+      .display { font-family: var(--font-display); text-transform: uppercase; line-height: 0.92; letter-spacing: 0.005em; }
+
+      /* intro */
+      #intro { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+      #intro .kicker { font-size: 64px; color: var(--orange); margin-bottom: 18px; }
+      #intro .big { position: relative; font-size: 230px; white-space: nowrap; }
+      #intro .big .ghost { white-space: nowrap; position: absolute; left: 16px; top: 16px; color: var(--ghost); z-index: 0; }
+      #intro .big .face { position: relative; z-index: 1; }
+      #intro .dot { color: var(--orange); }
+      .word { display: inline-block; }
+
+      /* stage */
+      #glow { background: radial-gradient(1100px 700px at 78% 105%, rgba(255, 138, 31, 0.16), transparent 70%); }
+      #logo-wrap { position: absolute; left: 725px; top: 360px; width: 470px; transform-origin: 0 0; }
+      #logo { display: block; width: 470px; }
+      .chapter { position: absolute; left: 256px; top: 34px; height: 72px; display: flex; align-items: center; gap: 22px; }
+      .chapter .num { font-size: 72px; color: transparent; -webkit-text-stroke: 2px var(--orange); }
+      .chapter .ttl { font-size: 46px; color: var(--orange); }
+      .chapter .who { font-size: 22px; color: var(--muted); font-weight: 500; letter-spacing: 0.02em; margin-left: 6px; }
+
+      #win { position: absolute; left: 256px; top: 124px; width: 1408px; height: 920px; border-radius: 18px; overflow: hidden; background: #f2f2f7; box-shadow: 0 40px 120px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.08); }
+      #bar { position: absolute; left: 0; top: 0; right: 0; height: 40px; background: #e8e8ed; display: flex; align-items: center; padding-left: 18px; gap: 8px; }
+      #bar i { width: 12px; height: 12px; border-radius: 50%; background: #c9c9cf; display: block; }
+      #url { position: absolute; left: 50%; top: 7px; width: 520px; height: 26px; margin-left: -260px; border-radius: 8px; background: #fff; }
+      #url span { position: absolute; inset: 0; text-align: center; font-size: 16px; line-height: 26px; color: #555; opacity: 0; }
+      #vp { position: absolute; left: 0; top: 40px; width: 1408px; height: 880px; overflow: hidden; background: #f2f2f7; }
+      .shot { position: absolute; left: 0; top: 0; width: 1408px; opacity: 0; visibility: hidden; }
+      .cam { position: relative; width: 1408px; transform-origin: 0 0; }
+      .cam img { display: block; width: 1408px; }
+      .hl { position: absolute; border: 4px solid var(--orange); border-radius: 14px; opacity: 0; box-shadow: 0 0 0 6px rgba(255, 138, 31, 0.18); }
+
+      #cursor { position: absolute; left: 0; top: 0; width: 34px; opacity: 0; z-index: 5; }
+      #ripple { position: absolute; left: 0; top: 0; width: 60px; height: 60px; margin: -30px 0 0 -30px; border-radius: 50%; border: 3px solid var(--orange); opacity: 0; z-index: 4; }
+
+      .tag { position: absolute; left: 216px; top: 900px; padding: 10px 26px 6px; background: #000; border: 3px solid var(--orange); font-size: 68px; color: var(--ink); opacity: 0; }
+
+      #phone { position: absolute; left: 750px; top: 120px; width: 420px; height: 860px; border-radius: 60px; background: #111; border: 2px solid #3a3a3a; padding: 12px; opacity: 0; box-shadow: 0 40px 120px rgba(0, 0, 0, 0.7); }
+      #phone .screen { position: relative; width: 392px; height: 832px; border-radius: 48px; overflow: hidden; background: #fff; }
+      #phone img { position: absolute; left: 0; top: 0; width: 392px; }
+      #phone-side { position: absolute; left: 1250px; top: 420px; font-size: 120px; opacity: 0; }
+      #phone-side .o { color: var(--orange); }
+
+      /* end card */
+      #end { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+      #end img { width: 440px; margin-bottom: 64px; }
+      #end .l1 { font-size: 128px; }
+      #end .l2 { font-size: 128px; color: var(--orange); }
+      #end .meta { margin-top: 56px; font-size: 26px; color: var(--muted); letter-spacing: 0.04em; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="52.5" data-width="1920" data-height="1080">
+
+      <!-- 0 to 2.4: the hook, in the deck's type -->
+      <div id="intro" class="layer clip" data-start="0" data-duration="2.45" data-track-index="0">
+        <div class="kicker display word" id="k1">Isso aqui</div>
+        <div class="big display">
+          <div class="ghost">Não é protótipo.</div>
+          <div class="face"><span class="word" id="w1">Não</span> <span class="word" id="w2">é</span> <span class="word" id="w3">protótipo<span class="dot">.</span></span></div>
+        </div>
+      </div>
+
+      <!-- 2.3 to 45.4: the product, on its real screens -->
+      <div id="stage" class="layer clip" data-start="2.3" data-duration="43.1" data-track-index="1">
+        <div id="glow" class="layer"></div>
+
+        <div class="chapter" id="ch1"><span class="num display">01</span><span class="ttl display">Criação guiada</span><span class="who">Produtor · Paulo</span></div>
+        <div class="chapter" id="ch2"><span class="num display">02</span><span class="ttl display">Do jeito dele</span><span class="who">Página · ofertas · coprodução</span></div>
+        <div class="chapter" id="ch3"><span class="num display">03</span><span class="ttl display">Publicação</span><span class="who">Um clique</span></div>
+        <div class="chapter" id="ch4"><span class="num display">04</span><span class="ttl display">A venda</span><span class="who">Aluna · Bia</span></div>
+        <div class="chapter" id="ch5"><span class="num display">05</span><span class="ttl display">Reembolso</span><span class="who">Dentro da garantia</span></div>
+        <div class="chapter" id="ch6"><span class="num display">06</span><span class="ttl display">O dinheiro</span><span class="who">Produtor · Paulo</span></div>
+
+        <div id="win">
+          <div id="bar"><i></i><i></i><i></i>
+            <div id="url">
+              <span id="u-new">kriup / produtor / novo produto</span>
+              <span id="u-prod">kriup / produtor / pão de fermentação natural</span>
+              <span id="u-page">kriup / p / pão de fermentação natural</span>
+              <span id="u-pay">kriup / checkout</span>
+              <span id="u-learn">kriup / aluno / aulas</span>
+              <span id="u-refund">kriup / aluno / reembolso</span>
+              <span id="u-money">kriup / produtor / dinheiro</span>
+            </div>
+          </div>
+          <div id="vp">
+            <div class="shot" id="s04"><div class="cam"><img src="assets/shots/04-assistente-1-tipo.jpg" alt="" /></div></div>
+            <div class="shot" id="s05"><div class="cam"><img src="assets/shots/05-assistente-2-nome.jpg" alt="" /></div></div>
+            <div class="shot" id="s06"><div class="cam"><img src="assets/shots/06-assistente-3-preco.jpg" alt="" /></div></div>
+            <div class="shot" id="s07"><div class="cam"><img src="assets/shots/07-assistente-4-publico.jpg" alt="" /></div></div>
+            <div class="shot" id="s08"><div class="cam"><img src="assets/shots/08-assistente-5-marca.jpg" alt="" /></div></div>
+            <div class="shot" id="s09"><div class="cam"><img src="assets/shots/09-assistente-6-modelo.jpg" alt="" /></div></div>
+            <div class="shot" id="s18"><div class="cam"><img src="assets/shots/18-pagina-de-vendas.jpg" alt="" /></div></div>
+            <div class="shot" id="s19"><div class="cam"><img src="assets/shots/19-checkout.jpg" alt="" /></div></div>
+            <div class="shot" id="s24a"><div class="cam"><img src="assets/shots/24-aluno-player-aula.jpg" alt="" /></div></div>
+            <div class="shot" id="s12"><div class="cam"><img src="assets/shots/12-produto-editor-paginas.jpg" alt="" /></div></div>
+            <div class="shot" id="s14"><div class="cam"><img src="assets/shots/14-produto-ofertas.jpg" alt="" />
+              <div class="hl" id="hl-once" style="left: 474px; top: 578px; width: 150px; height: 52px"></div>
+              <div class="hl" id="hl-month" style="left: 622px; top: 578px; width: 150px; height: 52px"></div>
+            </div></div>
+            <div class="shot" id="s15"><div class="cam"><img src="assets/shots/15-produto-coproducao.jpg" alt="" /></div></div>
+            <div class="shot" id="s10"><div class="cam"><img src="assets/shots/10-produto-painel.jpg" alt="" /></div></div>
+            <div class="shot" id="s16"><div class="cam"><img src="assets/shots/16-produto-publicado.jpg" alt="" /></div></div>
+            <div class="shot" id="s20"><div class="cam"><img src="assets/shots/20-checkout-pix-gerado.jpg" alt="" /></div></div>
+            <div class="shot" id="s22"><div class="cam"><img src="assets/shots/22-pagamento-confirmado.jpg" alt="" /></div></div>
+            <div class="shot" id="s24"><div class="cam"><img src="assets/shots/24-aluno-player-aula.jpg" alt="" /></div></div>
+            <div class="shot" id="s26"><div class="cam"><img src="assets/shots/26-aluno-pedido-reembolso.jpg" alt="" /></div></div>
+            <div class="shot" id="s27"><div class="cam"><img src="assets/shots/27-aluno-reembolso-aprovado.jpg" alt="" /></div></div>
+            <div class="shot" id="s30"><div class="cam"><img src="assets/shots/v-26-produtor-dinheiro.jpg" alt="" />
+              <div class="hl" id="hl-held" style="left: 318px; top: 196px; width: 320px; height: 136px"></div>
+              <div class="hl" id="hl-next" style="left: 296px; top: 660px; width: 1092px; height: 110px"></div>
+            </div></div>
+            <svg id="cursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2l7.5 19 2.6-7.9L21 10.5z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" /></svg>
+            <div id="ripple"></div>
+          </div>
+        </div>
+
+        <div class="tag display" id="t-page">Página de venda</div>
+        <div class="tag display" id="t-pay">Checkout</div>
+        <div class="tag display" id="t-learn">Área de membros</div>
+
+        <div id="phone"><div class="screen"><img id="phone-img" src="assets/shots/38-mobile-pagina-de-vendas.jpg" alt="" /></div></div>
+        <div id="phone-side" class="display">Até no<br /><span class="o">celular.</span></div>
+
+        <div id="logo-wrap"><img id="logo" src="assets/brand/kriup-logo-branco.png" alt="Kriup" /></div>
+      </div>
+
+      <!-- 45 to 52.5: the end card -->
+      <div id="end" class="layer clip" data-start="45" data-duration="7.5" data-track-index="2">
+        <img id="end-logo" src="assets/brand/kriup-logo-branco.png" alt="Kriup" />
+        <div class="display l1"><span class="word" id="e1">Do zero</span> <span class="word" id="e2">à venda,</span></div>
+        <div class="display l2"><span class="word" id="e3">sem precisar</span> <span class="word" id="e4">de técnico.</span></div>
+        <div class="meta" id="e5">github.com/kitsuneislife/kriup · ADS Senac Paraná · 2026</div>
+      </div>
+
+      <!-- sound -->
+      <audio id="narration" class="clip" src="assets/narration.mp3" data-start="0.4" data-duration="48.3" data-track-index="20" data-volume="1"></audio>
+      <audio id="music" class="clip" src="assets/music.mp3" data-start="0" data-duration="52.5" data-track-index="21" data-volume="0.16" data-fade-in="0.4" data-fade-out="3"></audio>
+
+      <audio id="sfx-pop-1" class="clip" src="assets/sfx/pop.wav" data-start="2.32" data-duration="0.25" data-track-index="34" data-volume="0.5"></audio>
+      <audio id="sfx-whl-1" class="clip" src="assets/sfx/whoosh-longo.wav" data-start="2.8" data-duration="1.2" data-track-index="32" data-volume="0.35"></audio>
+      <audio id="sfx-clk-1" class="clip" src="assets/sfx/click.wav" data-start="7.0" data-duration="0.08" data-track-index="35" data-volume="0.35"></audio>
+      <audio id="sfx-clk-2" class="clip" src="assets/sfx/click.wav" data-start="7.6" data-duration="0.08" data-track-index="35" data-volume="0.35"></audio>
+      <audio id="sfx-clk-3" class="clip" src="assets/sfx/click.wav" data-start="8.1" data-duration="0.08" data-track-index="35" data-volume="0.35"></audio>
+      <audio id="sfx-clk-4" class="clip" src="assets/sfx/click.wav" data-start="8.6" data-duration="0.08" data-track-index="35" data-volume="0.35"></audio>
+      <audio id="sfx-clk-5" class="clip" src="assets/sfx/click.wav" data-start="9.1" data-duration="0.08" data-track-index="35" data-volume="0.35"></audio>
+      <audio id="sfx-wh-1" class="clip" src="assets/sfx/whoosh.wav" data-start="10.7" data-duration="0.7" data-track-index="30" data-volume="0.3"></audio>
+      <audio id="sfx-pop-2" class="clip" src="assets/sfx/pop.wav" data-start="10.95" data-duration="0.25" data-track-index="34" data-volume="0.35"></audio>
+      <audio id="sfx-pop-3" class="clip" src="assets/sfx/pop.wav" data-start="12.17" data-duration="0.25" data-track-index="34" data-volume="0.35"></audio>
+      <audio id="sfx-pop-4" class="clip" src="assets/sfx/pop.wav" data-start="12.96" data-duration="0.25" data-track-index="34" data-volume="0.35"></audio>
+      <audio id="sfx-wh-2" class="clip" src="assets/sfx/whoosh.wav" data-start="14.0" data-duration="0.7" data-track-index="30" data-volume="0.3"></audio>
+      <audio id="sfx-wh-3" class="clip" src="assets/sfx/whoosh.wav" data-start="17.3" data-duration="0.7" data-track-index="30" data-volume="0.25"></audio>
+      <audio id="sfx-wh-4" class="clip" src="assets/sfx/whoosh.wav" data-start="19.6" data-duration="0.7" data-track-index="30" data-volume="0.25"></audio>
+      <audio id="sfx-wh-5" class="clip" src="assets/sfx/whoosh.wav" data-start="22.55" data-duration="0.7" data-track-index="30" data-volume="0.3"></audio>
+      <audio id="sfx-clk-6" class="clip" src="assets/sfx/click.wav" data-start="23.3" data-duration="0.08" data-track-index="35" data-volume="0.7"></audio>
+      <audio id="sfx-ding-1" class="clip" src="assets/sfx/ding.wav" data-start="24.2" data-duration="1.5" data-track-index="31" data-volume="0.3"></audio>
+      <audio id="sfx-whl-2" class="clip" src="assets/sfx/whoosh-longo.wav" data-start="24.75" data-duration="1.2" data-track-index="32" data-volume="0.3"></audio>
+      <audio id="sfx-wh-6" class="clip" src="assets/sfx/whoosh.wav" data-start="27.25" data-duration="0.7" data-track-index="30" data-volume="0.3"></audio>
+      <audio id="sfx-ding-2" class="clip" src="assets/sfx/ding.wav" data-start="29.7" data-duration="1.5" data-track-index="31" data-volume="0.3"></audio>
+      <audio id="sfx-wh-7" class="clip" src="assets/sfx/whoosh.wav" data-start="32.85" data-duration="0.7" data-track-index="30" data-volume="0.3"></audio>
+      <audio id="sfx-pop-5" class="clip" src="assets/sfx/pop.wav" data-start="37.7" data-duration="0.25" data-track-index="34" data-volume="0.4"></audio>
+      <audio id="sfx-whl-3" class="clip" src="assets/sfx/whoosh-longo.wav" data-start="38.65" data-duration="1.2" data-track-index="32" data-volume="0.3"></audio>
+      <audio id="sfx-riser" class="clip" src="assets/sfx/riser.wav" data-start="42.6" data-duration="2.5" data-track-index="31" data-volume="0.25"></audio>
+      <audio id="sfx-impact" class="clip" src="assets/sfx/impacto.wav" data-start="45.08" data-duration="1.5" data-track-index="33" data-volume="0.55"></audio>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const S = 1.1; // screen pixels per app pixel (the app is 1280 wide, the viewport 1408)
+      const VW = 1408, VH = 880;
+      const IN = "expo.out", OUT = "power3.in", CAM = "power2.inOut";
+
+      // --- helpers -------------------------------------------------------------
+      let current = null;
+      // source heights at 2560 wide, so the camera clamps without waiting for images to load
+      const SRC_H = { s15: 2324, s18: 2828, s19: 1814 };
+      const shotH = (id) => (SRC_H[id] || 1600) / 2560 * VW;
+
+      /** Shows a screen. kind: "cut" (hard cut with a small punch) or "slide". */
+      function show(id, t, kind = "cut") {
+        const el = `#${id}`, cam = `${el} .cam`;
+        tl.set(cam, { x: 0, y: 0, scale: 1 }, t - 0.01);
+        if (kind === "slide") {
+          tl.fromTo(el, { autoAlpha: 0, xPercent: 5, filter: "blur(8px)" }, { autoAlpha: 1, xPercent: 0, filter: "blur(0px)", duration: 0.55, ease: IN }, t);
+          if (current) tl.to(`#${current}`, { autoAlpha: 0, xPercent: -4, duration: 0.3, ease: OUT }, t - 0.05);
+        } else {
+          tl.set(el, { autoAlpha: 1, xPercent: 0, filter: "blur(0px)" }, t);
+          tl.fromTo(cam, { scale: 1.025 }, { scale: 1, duration: 0.45, ease: IN }, t);
+          if (current) tl.set(`#${current}`, { autoAlpha: 0 }, t);
+        }
+        current = id;
+      }
+
+      /** Moves the camera so the app point (x, y) sits at the viewport centre, zoomed z. */
+      function look(id, t, x, y, z, dur = 0.9, ease = CAM) {
+        const W = VW * z, H = shotH(id) * z;
+        let tx = VW / 2 - x * S * z, ty = VH / 2 - y * S * z;
+        tx = Math.min(0, Math.max(VW - W, tx));
+        ty = Math.min(0, Math.max(VH - H, ty));
+        tl.to(`#${id} .cam`, { x: tx, y: ty, scale: z, duration: dur, ease }, t);
+      }
+
+      /** Swaps the address bar text. */
+      let url = null;
+      function setUrl(id, t) {
+        if (url) tl.to(`#${url}`, { opacity: 0, duration: 0.15 }, t);
+        tl.to(`#${id}`, { opacity: 1, duration: 0.25 }, t + 0.1);
+        url = id;
+      }
+
+      /** Chapter label in, and the previous one out. */
+      let chapter = null;
+      function chap(id, t) {
+        if (chapter) tl.to(`#${chapter} > *`, { y: -24, autoAlpha: 0, duration: 0.25, ease: OUT, stagger: 0.03 }, t - 0.3);
+        tl.fromTo(`#${id} > *`, { y: 30, autoAlpha: 0, filter: "blur(6px)" }, { y: 0, autoAlpha: 1, filter: "blur(0px)", duration: 0.6, ease: IN, stagger: 0.08 }, t);
+        chapter = id;
+      }
+
+      function highlight(id, t, out) {
+        tl.fromTo(`#${id}`, { opacity: 0, scale: 1.12 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, t);
+        tl.to(`#${id}`, { opacity: 0, duration: 0.2, ease: OUT }, out);
+      }
+
+      function tag(id, t, out) {
+        tl.fromTo(`#${id}`, { autoAlpha: 0, y: 40, filter: "blur(6px)" }, { autoAlpha: 1, y: 0, filter: "blur(0px)", duration: 0.45, ease: IN }, t);
+        tl.to(`#${id}`, { autoAlpha: 0, y: -20, duration: 0.2, ease: OUT }, out);
+      }
+
+      // --- 0 to 2.4: hook --------------------------------------------------------
+      tl.set(["#w1", "#w2", "#w3", "#intro .ghost"], { autoAlpha: 0 }, 0);
+      tl.fromTo("#k1", { scale: 0.96 }, { scale: 1, duration: 1.0, ease: "power2.out" }, 0);
+      tl.fromTo(["#w1", "#w2"], { autoAlpha: 0, y: 60, filter: "blur(10px)" }, { autoAlpha: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: IN, stagger: 0.1 }, 1.05);
+      tl.fromTo("#w3", { autoAlpha: 0, y: 60, filter: "blur(10px)" }, { autoAlpha: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: IN }, 1.42);
+      tl.fromTo("#intro .ghost", { autoAlpha: 0, x: -16, y: -16 }, { autoAlpha: 1, x: 0, y: 0, duration: 0.6, ease: IN }, 1.5);
+      tl.to("#intro > *", { autoAlpha: 0, scale: 1.08, filter: "blur(10px)", duration: 0.25, ease: OUT }, 2.2);
+
+      // --- 2.3 to 4.4: the logo, then the app ------------------------------------
+      tl.set(["#win", "#phone", "#phone-side", ".tag", ".chapter > *"], { autoAlpha: 0 }, 2.3);
+      tl.fromTo("#logo", { autoAlpha: 0, scale: 0.6, filter: "blur(10px)" }, { autoAlpha: 1, scale: 1, filter: "blur(0px)", duration: 0.5, ease: "back.out(1.8)", transformOrigin: "50% 50%" }, 2.32);
+      tl.to("#logo-wrap", { x: 807, y: -316, scale: 132 / 470, duration: 0.85, ease: CAM }, 3.0);
+      show("s04", 3.0);
+      setUrl("u-new", 3.0);
+      tl.fromTo("#win", { autoAlpha: 0, y: 160, scale: 0.92 }, { autoAlpha: 1, y: 0, scale: 1, duration: 1.0, ease: IN }, 3.0);
+
+      // --- 01: guided creation (Paulo, six questions) ----------------------------
+      chap("ch1", 4.3);
+      look("s04", 4.4, 640, 420, 1.12, 2.4);
+      show("s05", 7.0); look("s05", 7.0, 640, 420, 1.12, 0.01);
+      show("s06", 7.6); look("s06", 7.6, 640, 420, 1.12, 0.01);
+      show("s07", 8.1); look("s07", 8.1, 640, 420, 1.12, 0.01);
+      show("s08", 8.6); look("s08", 8.6, 640, 420, 1.12, 0.01);
+      show("s09", 9.1); look("s09", 9.1, 640, 420, 1.15, 1.6);
+
+      // the product is born ready: sales page, checkout, members area
+      show("s18", 10.85, "slide"); setUrl("u-page", 10.85);
+      look("s18", 11.0, 640, 900, 1, 1.3);
+      tag("t-page", 10.95, 12.0);
+      show("s19", 12.15, "slide"); setUrl("u-pay", 12.15);
+      tag("t-pay", 12.2, 12.8);
+      show("s24a", 12.95, "slide"); setUrl("u-learn", 12.95);
+      tag("t-learn", 13.0, 13.95);
+
+      // --- 02: his way (page sections, offers, co-production) --------------------
+      chap("ch2", 14.15);
+      show("s12", 14.1, "slide"); setUrl("u-prod", 14.1);
+      look("s12", 15.4, 640, 330, 1.3, 1.4);
+      show("s14", 17.4, "slide");
+      look("s14", 17.6, 620, 420, 1.35, 0.9);
+      highlight("hl-once", 18.45, 19.15);
+      highlight("hl-month", 19.15, 19.75);
+      show("s15", 19.7, "slide");
+      look("s15", 19.8, 640, 380, 1.15, 0.01);
+      look("s15", 20.3, 640, 230, 1.22, 1.6);
+
+      // --- 03: publish with one click --------------------------------------------
+      chap("ch3", 22.75);
+      show("s10", 22.65, "slide");
+      tl.fromTo("#cursor", { autoAlpha: 0, x: 980, y: 820 }, { autoAlpha: 1, x: 392, y: 572, duration: 0.6, ease: "power3.out" }, 22.7);
+      tl.to("#cursor", { scale: 0.85, duration: 0.08, yoyo: true, repeat: 1, transformOrigin: "10% 10%" }, 23.3);
+      tl.fromTo("#ripple", { x: 398, y: 581, scale: 0.3, opacity: 0.9 }, { scale: 2.6, opacity: 0, duration: 0.6, ease: "power2.out", immediateRender: false }, 23.32);
+      tl.to("#cursor", { autoAlpha: 0, duration: 0.2 }, 23.8);
+      show("s16", 23.75, "slide");
+      look("s16", 23.9, 640, 240, 1.18, 1.0);
+
+      // --- 04: the sale (phone, Pix, confirmed, first lesson) --------------------
+      chap("ch4", 24.95);
+      tl.to("#win", { autoAlpha: 0, x: -260, scale: 0.9, duration: 0.4, ease: OUT }, 24.75);
+      tl.fromTo("#phone", { autoAlpha: 0, y: 260, rotation: -7 }, { autoAlpha: 1, y: 0, rotation: 0, duration: 0.9, ease: IN }, 24.95);
+      tl.fromTo("#phone-side", { autoAlpha: 0, x: 60, filter: "blur(8px)" }, { autoAlpha: 1, x: 0, filter: "blur(0px)", duration: 0.6, ease: IN }, 25.8);
+      tl.to("#phone-img", { y: -(1487 / 375 * 392 - 832), duration: 2.0, ease: CAM }, 25.35);
+      tl.to(["#phone", "#phone-side"], { autoAlpha: 0, y: -120, duration: 0.35, ease: OUT }, 27.2);
+      show("s20", 27.45); setUrl("u-pay", 27.45);
+      tl.fromTo("#win", { autoAlpha: 0, x: 0, y: 140, scale: 0.94 }, { autoAlpha: 1, x: 0, y: 0, scale: 1, duration: 0.8, ease: IN }, 27.4);
+      look("s20", 27.6, 640, 400, 1.15, 1.3);
+      show("s22", 28.92, "slide");
+      look("s22", 29.6, 640, 300, 1.25, 1.0);
+      show("s24", 30.7, "slide"); setUrl("u-learn", 30.7);
+      look("s24", 30.9, 640, 360, 1.12, 1.4);
+
+      // --- 05: refund ------------------------------------------------------------
+      chap("ch5", 32.95);
+      show("s26", 32.9, "slide"); setUrl("u-refund", 32.9);
+      look("s26", 34.0, 640, 380, 1.22, 2.2);
+      show("s27", 37.6, "slide");
+      look("s27", 37.75, 640, 300, 1.15, 1.0);
+
+      // --- 06: the money ---------------------------------------------------------
+      chap("ch6", 38.85);
+      show("s30", 38.75, "slide"); setUrl("u-money", 38.75);
+      look("s30", 41.8, 430, 225, 1.6, 1.0);
+      highlight("hl-held", 42.9, 43.65);
+      look("s30", 43.65, 760, 640, 1.3, 0.9);
+      highlight("hl-next", 44.2, 44.9);
+
+      // stage out
+      tl.to(["#win", ".chapter > *", "#logo-wrap", "#glow"], { autoAlpha: 0, scale: 0.96, duration: 0.35, ease: OUT }, 44.85);
+
+      // --- 45 to 52.5: end card --------------------------------------------------
+      tl.set(["#end-logo", "#e1", "#e2", "#e3", "#e4", "#e5"], { autoAlpha: 0 }, 45);
+      tl.fromTo("#end-logo", { autoAlpha: 0, scale: 0.8, filter: "blur(12px)" }, { autoAlpha: 1, scale: 1, filter: "blur(0px)", duration: 0.7, ease: IN }, 45.08);
+      tl.fromTo(["#e1", "#e2"], { autoAlpha: 0, y: 50, filter: "blur(6px)" }, { autoAlpha: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: IN, stagger: 0.55 }, 45.62);
+      tl.fromTo(["#e3", "#e4"], { autoAlpha: 0, y: 50, filter: "blur(6px)" }, { autoAlpha: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: IN, stagger: 0.9 }, 46.72);
+      tl.fromTo("#e5", { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.6, ease: IN }, 48.8);
+      tl.to("#end > *", { autoAlpha: 0, duration: 0.8, ease: "power2.in" }, 51.6);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

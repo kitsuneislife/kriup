@@ -1,0 +1,764 @@
+[
+  {
+    "text": "Isso",
+    "start": 0.06,
+    "end": 0.32,
+    "id": "w0"
+  },
+  {
+    "text": "aqui",
+    "start": 0.46,
+    "end": 0.74,
+    "id": "w1"
+  },
+  {
+    "text": "não",
+    "start": 0.74,
+    "end": 0.96,
+    "id": "w2"
+  },
+  {
+    "text": "é",
+    "start": 1.03,
+    "end": 1.11,
+    "id": "w3"
+  },
+  {
+    "text": "protótipo,",
+    "start": 1.11,
+    "end": 2.11,
+    "id": "w4"
+  },
+  {
+    "text": "é",
+    "start": 2.11,
+    "end": 2.12,
+    "id": "w5"
+  },
+  {
+    "text": "o",
+    "start": 2.26,
+    "end": 2.29,
+    "id": "w6"
+  },
+  {
+    "text": "Creep",
+    "start": 2.29,
+    "end": 2.66,
+    "id": "w7"
+  },
+  {
+    "text": "rodando",
+    "start": 2.92,
+    "end": 3.39,
+    "id": "w8"
+  },
+  {
+    "text": "de",
+    "start": 3.39,
+    "end": 3.58,
+    "id": "w9"
+  },
+  {
+    "text": "verdade.",
+    "start": 3.58,
+    "end": 4.64,
+    "id": "w10"
+  },
+  {
+    "text": "O",
+    "start": 4.67,
+    "end": 4.69,
+    "id": "w11"
+  },
+  {
+    "text": "Paulo",
+    "start": 4.69,
+    "end": 4.98,
+    "id": "w12"
+  },
+  {
+    "text": "quer",
+    "start": 4.98,
+    "end": 5.14,
+    "id": "w13"
+  },
+  {
+    "text": "vender",
+    "start": 5.22,
+    "end": 5.58,
+    "id": "w14"
+  },
+  {
+    "text": "um",
+    "start": 5.58,
+    "end": 5.72,
+    "id": "w15"
+  },
+  {
+    "text": "curso",
+    "start": 5.72,
+    "end": 6.1,
+    "id": "w16"
+  },
+  {
+    "text": "de",
+    "start": 6.1,
+    "end": 6.2,
+    "id": "w17"
+  },
+  {
+    "text": "pão.",
+    "start": 6.26,
+    "end": 7,
+    "id": "w18"
+  },
+  {
+    "text": "Ele",
+    "start": 7,
+    "end": 7.23,
+    "id": "w19"
+  },
+  {
+    "text": "responde",
+    "start": 7.23,
+    "end": 7.85,
+    "id": "w20"
+  },
+  {
+    "text": "seis",
+    "start": 8.18,
+    "end": 8.2,
+    "id": "w21"
+  },
+  {
+    "text": "perguntas",
+    "start": 8.2,
+    "end": 8.84,
+    "id": "w22"
+  },
+  {
+    "text": "e",
+    "start": 8.84,
+    "end": 8.985,
+    "id": "w23"
+  },
+  {
+    "text": "o",
+    "start": 8.985,
+    "end": 9.13,
+    "id": "w24"
+  },
+  {
+    "text": "produto",
+    "start": 9.13,
+    "end": 9.64,
+    "id": "w25"
+  },
+  {
+    "text": "nasce",
+    "start": 9.64,
+    "end": 10.03,
+    "id": "w26"
+  },
+  {
+    "text": "pronto.",
+    "start": 10.03,
+    "end": 10.8,
+    "id": "w27"
+  },
+  {
+    "text": "Pagina",
+    "start": 10.86,
+    "end": 11.17,
+    "id": "w28"
+  },
+  {
+    "text": "de",
+    "start": 11.17,
+    "end": 11.29,
+    "id": "w29"
+  },
+  {
+    "text": "venda,",
+    "start": 11.29,
+    "end": 11.76,
+    "id": "w30"
+  },
+  {
+    "text": "checkout",
+    "start": 11.76,
+    "end": 12.43,
+    "id": "w31"
+  },
+  {
+    "text": "e",
+    "start": 12.43,
+    "end": 12.62,
+    "id": "w32"
+  },
+  {
+    "text": "área",
+    "start": 12.62,
+    "end": 12.86,
+    "id": "w33"
+  },
+  {
+    "text": "de",
+    "start": 12.86,
+    "end": 12.88,
+    "id": "w34"
+  },
+  {
+    "text": "membros.",
+    "start": 13.02,
+    "end": 13.68,
+    "id": "w35"
+  },
+  {
+    "text": "Quer",
+    "start": 13.78,
+    "end": 13.99,
+    "id": "w36"
+  },
+  {
+    "text": "ajustar?",
+    "start": 14.11,
+    "end": 14.68,
+    "id": "w37"
+  },
+  {
+    "text": "Ele",
+    "start": 14.82,
+    "end": 15.04,
+    "id": "w38"
+  },
+  {
+    "text": "edita",
+    "start": 15.04,
+    "end": 15.22,
+    "id": "w39"
+  },
+  {
+    "text": "cada",
+    "start": 15.49,
+    "end": 15.71,
+    "id": "w40"
+  },
+  {
+    "text": "sessão",
+    "start": 15.71,
+    "end": 16.24,
+    "id": "w41"
+  },
+  {
+    "text": "da",
+    "start": 16.24,
+    "end": 16.37,
+    "id": "w42"
+  },
+  {
+    "text": "página,",
+    "start": 16.37,
+    "end": 16.95,
+    "id": "w43"
+  },
+  {
+    "text": "cria",
+    "start": 16.95,
+    "end": 17.23,
+    "id": "w44"
+  },
+  {
+    "text": "ofertas,",
+    "start": 17.23,
+    "end": 17.92,
+    "id": "w45"
+  },
+  {
+    "text": "a",
+    "start": 17.92,
+    "end": 18.12,
+    "id": "w46"
+  },
+  {
+    "text": "vista",
+    "start": 18.12,
+    "end": 18.53,
+    "id": "w47"
+  },
+  {
+    "text": "ou",
+    "start": 18.66,
+    "end": 18.75,
+    "id": "w48"
+  },
+  {
+    "text": "mensal",
+    "start": 18.75,
+    "end": 19.21,
+    "id": "w49"
+  },
+  {
+    "text": "e",
+    "start": 19.21,
+    "end": 19.28,
+    "id": "w50"
+  },
+  {
+    "text": "convida",
+    "start": 19.28,
+    "end": 19.72,
+    "id": "w51"
+  },
+  {
+    "text": "um",
+    "start": 19.82,
+    "end": 19.97,
+    "id": "w52"
+  },
+  {
+    "text": "coprodutor",
+    "start": 19.97,
+    "end": 20.73,
+    "id": "w53"
+  },
+  {
+    "text": "para",
+    "start": 20.86,
+    "end": 21.04,
+    "id": "w54"
+  },
+  {
+    "text": "dividir",
+    "start": 21.04,
+    "end": 21.57,
+    "id": "w55"
+  },
+  {
+    "text": "cada",
+    "start": 21.57,
+    "end": 21.88,
+    "id": "w56"
+  },
+  {
+    "text": "venda.",
+    "start": 21.88,
+    "end": 22.56,
+    "id": "w57"
+  },
+  {
+    "text": "Um",
+    "start": 22.56,
+    "end": 22.69,
+    "id": "w58"
+  },
+  {
+    "text": "clique",
+    "start": 22.71,
+    "end": 22.8,
+    "id": "w59"
+  },
+  {
+    "text": "e",
+    "start": 23.27,
+    "end": 23.29,
+    "id": "w60"
+  },
+  {
+    "text": "está",
+    "start": 23.29,
+    "end": 23.62,
+    "id": "w61"
+  },
+  {
+    "text": "publicado.",
+    "start": 23.62,
+    "end": 24.6,
+    "id": "w62"
+  },
+  {
+    "text": "A",
+    "start": 24.68,
+    "end": 24.72,
+    "id": "w63"
+  },
+  {
+    "text": "página",
+    "start": 24.78,
+    "end": 25.19,
+    "id": "w64"
+  },
+  {
+    "text": "funciona",
+    "start": 25.19,
+    "end": 25.82,
+    "id": "w65"
+  },
+  {
+    "text": "até",
+    "start": 25.82,
+    "end": 26.05,
+    "id": "w66"
+  },
+  {
+    "text": "no",
+    "start": 26.05,
+    "end": 26.17,
+    "id": "w67"
+  },
+  {
+    "text": "celular.",
+    "start": 26.29,
+    "end": 26.84,
+    "id": "w68"
+  },
+  {
+    "text": "A",
+    "start": 26.98,
+    "end": 27.05,
+    "id": "w69"
+  },
+  {
+    "text": "BIA",
+    "start": 27.05,
+    "end": 27.2,
+    "id": "w70"
+  },
+  {
+    "text": "compra",
+    "start": 27.31,
+    "end": 27.74,
+    "id": "w71"
+  },
+  {
+    "text": "com",
+    "start": 27.74,
+    "end": 27.97,
+    "id": "w72"
+  },
+  {
+    "text": "PIX,",
+    "start": 27.97,
+    "end": 28.34,
+    "id": "w73"
+  },
+  {
+    "text": "pagamento",
+    "start": 28.34,
+    "end": 28.92,
+    "id": "w74"
+  },
+  {
+    "text": "confirmado",
+    "start": 29.39,
+    "end": 29.82,
+    "id": "w75"
+  },
+  {
+    "text": "e",
+    "start": 29.82,
+    "end": 29.86,
+    "id": "w76"
+  },
+  {
+    "text": "a",
+    "start": 29.94,
+    "end": 29.96,
+    "id": "w77"
+  },
+  {
+    "text": "primeira",
+    "start": 29.96,
+    "end": 30.68,
+    "id": "w78"
+  },
+  {
+    "text": "aula",
+    "start": 30.71,
+    "end": 31.31,
+    "id": "w79"
+  },
+  {
+    "text": "já",
+    "start": 31.31,
+    "end": 31.32,
+    "id": "w80"
+  },
+  {
+    "text": "está",
+    "start": 31.76,
+    "end": 31.88,
+    "id": "w81"
+  },
+  {
+    "text": "liberada.",
+    "start": 31.94,
+    "end": 32.55,
+    "id": "w82"
+  },
+  {
+    "text": "Mudou",
+    "start": 32.55,
+    "end": 32.84,
+    "id": "w83"
+  },
+  {
+    "text": "de",
+    "start": 32.91,
+    "end": 32.97,
+    "id": "w84"
+  },
+  {
+    "text": "ideia?",
+    "start": 32.97,
+    "end": 33.46,
+    "id": "w85"
+  },
+  {
+    "text": "Ela",
+    "start": 33.46,
+    "end": 33.55,
+    "id": "w86"
+  },
+  {
+    "text": "pede",
+    "start": 33.7,
+    "end": 33.88,
+    "id": "w87"
+  },
+  {
+    "text": "o",
+    "start": 33.88,
+    "end": 33.94,
+    "id": "w88"
+  },
+  {
+    "text": "reembolso",
+    "start": 33.94,
+    "end": 34.36,
+    "id": "w89"
+  },
+  {
+    "text": "na",
+    "start": 34.47,
+    "end": 34.56,
+    "id": "w90"
+  },
+  {
+    "text": "própria",
+    "start": 34.8,
+    "end": 35.03,
+    "id": "w91"
+  },
+  {
+    "text": "área,",
+    "start": 35.03,
+    "end": 35.51,
+    "id": "w92"
+  },
+  {
+    "text": "dentro",
+    "start": 35.51,
+    "end": 36.07,
+    "id": "w93"
+  },
+  {
+    "text": "da",
+    "start": 36.07,
+    "end": 36.55,
+    "id": "w94"
+  },
+  {
+    "text": "garantia",
+    "start": 36.55,
+    "end": 37.19,
+    "id": "w95"
+  },
+  {
+    "text": "aprovado",
+    "start": 37.19,
+    "end": 38.04,
+    "id": "w96"
+  },
+  {
+    "text": "na",
+    "start": 38.04,
+    "end": 38.12,
+    "id": "w97"
+  },
+  {
+    "text": "hora.",
+    "start": 38.27,
+    "end": 38.47,
+    "id": "w98"
+  },
+  {
+    "text": "Edo",
+    "start": 38.54,
+    "end": 38.7,
+    "id": "w99"
+  },
+  {
+    "text": "outro",
+    "start": 38.7,
+    "end": 39.08,
+    "id": "w100"
+  },
+  {
+    "text": "lado,",
+    "start": 39.08,
+    "end": 39.53,
+    "id": "w101"
+  },
+  {
+    "text": "o",
+    "start": 39.53,
+    "end": 39.6,
+    "id": "w102"
+  },
+  {
+    "text": "Paulo",
+    "start": 39.6,
+    "end": 39.93,
+    "id": "w103"
+  },
+  {
+    "text": "vê",
+    "start": 40.04,
+    "end": 40.13,
+    "id": "w104"
+  },
+  {
+    "text": "cada",
+    "start": 40.13,
+    "end": 40.46,
+    "id": "w105"
+  },
+  {
+    "text": "centavo,",
+    "start": 40.46,
+    "end": 41.08,
+    "id": "w106"
+  },
+  {
+    "text": "o",
+    "start": 41.08,
+    "end": 41.16,
+    "id": "w107"
+  },
+  {
+    "text": "que",
+    "start": 41.4,
+    "end": 41.41,
+    "id": "w108"
+  },
+  {
+    "text": "entrou,",
+    "start": 41.42,
+    "end": 42.01,
+    "id": "w109"
+  },
+  {
+    "text": "o",
+    "start": 42.01,
+    "end": 42.07,
+    "id": "w110"
+  },
+  {
+    "text": "que",
+    "start": 42.07,
+    "end": 42.31,
+    "id": "w111"
+  },
+  {
+    "text": "está",
+    "start": 42.31,
+    "end": 42.56,
+    "id": "w112"
+  },
+  {
+    "text": "retido",
+    "start": 42.56,
+    "end": 43.2,
+    "id": "w113"
+  },
+  {
+    "text": "e",
+    "start": 43.2,
+    "end": 43.84,
+    "id": "w114"
+  },
+  {
+    "text": "quando",
+    "start": 43.84,
+    "end": 44.21,
+    "id": "w115"
+  },
+  {
+    "text": "é",
+    "start": 44.31,
+    "end": 44.32,
+    "id": "w116"
+  },
+  {
+    "text": "liberado.",
+    "start": 44.32,
+    "end": 44.68,
+    "id": "w117"
+  },
+  {
+    "text": "Creep,",
+    "start": 44.74,
+    "end": 45.28,
+    "id": "w118"
+  },
+  {
+    "text": "do",
+    "start": 45.28,
+    "end": 45.44,
+    "id": "w119"
+  },
+  {
+    "text": "zero",
+    "start": 45.44,
+    "end": 45.8,
+    "id": "w120"
+  },
+  {
+    "text": "a",
+    "start": 45.8,
+    "end": 45.9,
+    "id": "w121"
+  },
+  {
+    "text": "venda",
+    "start": 45.9,
+    "end": 46.29,
+    "id": "w122"
+  },
+  {
+    "text": "sem",
+    "start": 46.31,
+    "end": 46.33,
+    "id": "w123"
+  },
+  {
+    "text": "precisar",
+    "start": 46.66,
+    "end": 47.16,
+    "id": "w124"
+  },
+  {
+    "text": "de",
+    "start": 47.27,
+    "end": 47.35,
+    "id": "w125"
+  },
+  {
+    "text": "técnico.",
+    "start": 47.6,
+    "end": 48.27,
+    "id": "w126"
+  }
+]
