@@ -1,0 +1,13 @@
+.git
+.claude
+.env
+node_modules
+build
+.svelte-kit
+test-results
+playwright-report
+graphify-out
+video
+docs/faculdade
+docs/pesquisa
+dist
