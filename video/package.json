@@ -1,0 +1,12 @@
+{
+  "name": "video",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx --yes hyperframes@0.9.56 preview",
+    "check": "npx --yes hyperframes@0.9.56 check",
+    "render": "npx --yes hyperframes@0.9.56 render",
+    "publish": "npx --yes hyperframes@0.9.56 publish",
+    "fonts": "cp /System/Library/Fonts/Supplemental/Impact.ttf assets/fonts/Impact.ttf"
+  }
+}

@@ -1,0 +1,5 @@
+renders/
+.hyperframes/
+node_modules/
+# Impact is a licensed system font; `npm run fonts` copies it from macOS
+assets/fonts/Impact.ttf
