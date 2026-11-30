@@ -1,0 +1,36 @@
+# Self-contained demo: `docker compose -f docker-compose.demo.yml up --build`, then open
+# http://localhost:3000 (KRIUP_PORT changes the port). Its database is separate from the
+# development one and is not published to the host, so no local port can clash with it.
+name: kriup-demo
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: app
+      POSTGRES_DB: app
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U app -d app']
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - '${KRIUP_PORT:-3000}:3000'
+    environment:
+      DATABASE_URL: postgres://app:app@db:5432/app
+      APP_URL: http://localhost:${KRIUP_PORT:-3000}
+      ORIGIN: http://localhost:${KRIUP_PORT:-3000}
+      PAYMENT_WEBHOOK_TOKEN: dev-webhook-token
+      JOBS_TOKEN: dev-jobs-token
+
+volumes:
+  pgdata:
