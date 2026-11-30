@@ -15,10 +15,24 @@ pnpm install
 cp .env.example .env
 pnpm db:up
 pnpm db:migrate
+pnpm db:seed
 pnpm dev
 ```
 
-O Postgres local usa a porta **5433** (a 5432 costuma estar ocupada por uma instalação nativa).
+O Postgres local usa a porta **5433** (a 5432 costuma estar ocupada por uma instalação nativa). Se a 5433 também estiver ocupada, troque `DB_PORT` e a porta do `DATABASE_URL` no `.env`.
+
+### Contas de demonstração
+
+`pnpm db:seed` cria quatro contas com uma pequena história (curso publicado com duas vendas, pedido de reembolso, chamado aberto, convite de coprodução, mentoria em rascunho e saque em análise). Rodar de novo não duplica nada. Entre em <http://localhost:5173/login> com a senha `kriup1234`:
+
+| Perfil     | E-mail                  |
+| ---------- | ----------------------- |
+| Produtor   | `produtor@kriup.test`   |
+| Aluno      | `aluno@kriup.test`      |
+| Coprodutor | `coprodutor@kriup.test` |
+| Suporte    | `suporte@kriup.test`    |
+
+`pnpm test:int` esvazia o banco de desenvolvimento; depois dele, rode `pnpm db:seed` de novo.
 
 Por padrão, o `.env` roda com o meio de pagamento simulado (`/dev/payments/...`) e registra os e-mails no console. Para usar provedores reais, preencha opcionalmente `ASAAS_API_KEY` (e `ASAAS_BASE_URL`) e `RESEND_API_KEY` + `EMAIL_FROM` (ver [`docs/tecnico/pagamentos.md`](docs/tecnico/pagamentos.md)).
 

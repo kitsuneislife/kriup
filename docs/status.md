@@ -2,7 +2,7 @@
 
 > **Summary.** Código do MVP de Ouro concluído: fases 0 a 8, lotes 9.1 a 9.3, assinaturas mensais (D5), adaptadores reais Asaas e Resend (D2), métricas Lean Canvas, encerramento LGPD (RNF-06) e exportação CSV. Falta o lote 9.4 (teste de uso com pessoas reais).
 
-Atualizado em 23/11/2026.
+Atualizado em 30/11/2026.
 
 ## Estado
 
@@ -23,5 +23,6 @@ Rodar o lote 9.4: teste de uso com 3 a 5 pessoas não técnicas seguindo `produt
 - Decisões em aberto: F1 (logo e anexos só por URL ou com upload) em `tecnico/frontend-plano.md`; D1, D3, D4 e D6 em `tecnico/telas-testes-roadmap.md` (D2, D5 e F2 decididas).
 - Provedores externos: sem `ASAAS_API_KEY` ou `RESEND_API_KEY`/`EMAIL_FROM`, o app usa o simulador de pagamentos e o log no console (`tecnico/pagamentos.md`).
 - Ambiente local: rode `pnpm` com `pnpm_config_pm_on_fail=ignore` e o Docker/Colima com `DOCKER_HOST=unix://$HOME/.colima/default/docker.sock` [measured].
-- Banco local: suba com `colima start` e `pnpm db:up` e aplique `pnpm db:migrate` (até a migração `0005`) [measured].
+- Banco local: suba com `colima start` e `pnpm db:up`, aplique `pnpm db:migrate` (até a migração `0005`) e `pnpm db:seed` para as contas de demonstração (`produtor@`, `aluno@`, `coprodutor@`, `suporte@kriup.test`, senha `kriup1234`; ver README) [measured].
+- Porta do banco: neste Mac a 5433 é do Postgres do projeto pauta, então o `.env` local usa `DB_PORT=5435` e `DATABASE_URL` na 5435 [measured].
 - Execução paralela: worktrees precisam de banco e `E2E_PORT` próprios, `node_modules` real para `pnpm check` e `--workers=4` sob carga alta [measured].
