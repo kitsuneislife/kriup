@@ -8,7 +8,22 @@ Repositório: <https://github.com/kitsuneislife/kriup>. Quadro do projeto no Tre
 
 Node 22 ou mais novo, pnpm 11 e Docker.
 
-## Primeiros passos
+## Rodar rápido (só com Docker)
+
+Em outro computador basta ter o [Docker](https://www.docker.com/products/docker-desktop/) instalado e aberto. Na pasta do projeto:
+
+- macOS ou Linux: `./start-demo.sh`
+- Windows: dois cliques em `start-demo.cmd`
+
+Na primeira vez leva alguns minutos (baixa as imagens e compila). O script sobe o banco e o app, aplica as migrações, cria as contas de demonstração e abre <http://localhost:3000/login>. Para usar outra porta, defina `KRIUP_PORT` antes (por exemplo `KRIUP_PORT=3001 ./start-demo.sh`). Para desligar:
+
+```bash
+docker compose -f docker-compose.demo.yml down
+```
+
+Os dados ficam guardados para a próxima vez; `down -v` apaga tudo e recomeça do zero. Quer que o Claude faça isso por você? Use o prompt de [`PROMPT.md`](PROMPT.md).
+
+## Primeiros passos (desenvolvimento)
 
 ```bash
 pnpm install
@@ -23,7 +38,7 @@ O Postgres local usa a porta **5433** (a 5432 costuma estar ocupada por uma inst
 
 ### Contas de demonstração
 
-`pnpm db:seed` cria quatro contas com uma pequena história (curso publicado com duas vendas, pedido de reembolso, chamado aberto, convite de coprodução, mentoria em rascunho e saque em análise). Rodar de novo não duplica nada. Entre em <http://localhost:5173/login> com a senha `kriup1234`:
+`pnpm db:seed` (e o `start-demo`) cria quatro contas com uma pequena história (curso publicado com duas vendas, pedido de reembolso, chamado aberto, convite de coprodução, mentoria em rascunho e saque em análise). Rodar de novo não duplica nada. Entre em <http://localhost:5173/login> (ou <http://localhost:3000/login> no `start-demo`) com a senha `kriup1234`:
 
 | Perfil     | E-mail                  |
 | ---------- | ----------------------- |
@@ -51,6 +66,7 @@ Por padrão, o `.env` roda com o meio de pagamento simulado (`/dev/payments/...`
 | `pnpm db:generate` | Gera migração a partir de `src/lib/server/db/schema.ts`                     |
 | `pnpm db:migrate`  | Aplica migrações (`0000` a `0005`, incluindo os 4 modelos de produto)       |
 | `pnpm build`       | Build de produção                                                           |
+| `pnpm demo:zip`    | Gera `dist/kriup.zip` para rodar em outro computador (ver acima)            |
 
 O CI (`.github/workflows/ci.yml`) roda lint, check, testes unitários, migração, testes de integração e build, e em paralelo os testes de ponta a ponta.
 
