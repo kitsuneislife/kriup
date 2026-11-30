@@ -8,5 +8,6 @@ test-results
 playwright-report
 graphify-out
 video
-docs
+docs/faculdade
+docs/pesquisa
 dist
