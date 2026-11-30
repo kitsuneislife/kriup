@@ -13,7 +13,8 @@ export default ts.config(
 			'node_modules/',
 			'docs/',
 			'test-results/',
-			'playwright-report/'
+			'playwright-report/',
+			'video/'
 		]
 	},
 	js.configs.recommended,
